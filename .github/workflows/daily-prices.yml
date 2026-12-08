@@ -16,6 +16,15 @@ jobs:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
     steps:
       - uses: actions/checkout@v4
+
+      # Without the secret the job would only ever write to a throwaway database on the runner.
+      - name: Check the DATABASE_URL secret is set
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error title=DATABASE_URL secret is missing::Add a repository secret named DATABASE_URL (Settings > Secrets and variables > Actions) holding your Postgres URL, e.g. postgresql+psycopg://user:password@host:5432/dbname"
+            exit 1
+          fi
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

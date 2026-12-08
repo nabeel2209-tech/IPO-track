@@ -133,10 +133,10 @@ To collect from one exchange only: `cd backend && .venv/bin/python -m pipeline c
 
 ## Deploying (free tiers)
 
-- **Database**: Postgres on Neon or Supabase. Set `DATABASE_URL=postgresql+psycopg://...`.
+- **Database**: Postgres on Neon or Supabase. Set `DATABASE_URL` to the connection string they give you; `postgres://` and `postgresql://` URLs are switched to the installed psycopg 3 driver automatically.
 - **API**: Render or Railway using `backend/Dockerfile`. Set `DATABASE_URL`, `CORS_ORIGINS` (your site's URL) and optionally `ANTHROPIC_API_KEY`.
 - **Site**: Vercel or Netlify from `frontend/`, build command `npm run build`, output `dist`, and `VITE_API_URL` set to the API's URL.
-- **Daily prices**: `.github/workflows/daily-prices.yml` runs on weekdays at 7:30 pm IST with the `DATABASE_URL` secret. If NSE blocks GitHub's servers, the BSE file and Yahoo still fill the day; running `make daily` from your own machine on a schedule (cron or launchd) is the fallback.
+- **Daily prices**: `.github/workflows/daily-prices.yml` runs on weekdays at 7:30 pm IST. Add the same Postgres URL as a repository secret named `DATABASE_URL` (Settings → Secrets and variables → Actions); without it the job stops at its first step. If NSE blocks GitHub's servers, the BSE file and Yahoo still fill the day; running `make daily` from your own machine on a schedule (cron or launchd) is the fallback.
 
 ## Tests
 
